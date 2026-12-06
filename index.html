@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Ines! | كل عام وأنت بخير</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display (Serif), Plus Jakarta Sans (Sans), Amiri (Arabic Calligraphy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            cobalt: {
+              DEFAULT: '#0047AB',
+              light: '#1E64D8',
+              dark: '#003178',
+              soft: '#EBF2FC'
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3E5AB',
+              dark: '#AA8A24'
+            },
+            terracotta: '#E07A5F'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Tunisian Zellige/Nabeul inspired SVG tile background pattern */
+    .tunisian-pattern {
+      background-color: #FAF8F5;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%230047AB' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M30 0l8.66 15H21.34L30 0zm0 60l8.66-15H21.34L30 60zM0 30l15-8.66v17.32L0 30zm60 0l-15-8.66v17.32L60 30z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3Cpath d='M15 15l15 15 15-15M15 45l15-15 15 15'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Decorative ceramic tile border strip */
+    .tile-border {
+      height: 14px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='28' height='14' viewBox='0 0 28 14' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='28' height='14' fill='%230047AB'/%3E%3Cpath d='M14 2L20 7L14 12L8 7Z' fill='%23FAF8F5'/%3E%3Ccircle cx='14' cy='7' r='2' fill='%23D4AF37'/%3E%3Ccircle cx='0' cy='7' r='2.5' fill='%231E64D8'/%3E%3Ccircle cx='28' cy='7' r='2.5' fill='%231E64D8'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+
+    /* Candle Flame Flicker */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+      25% { transform: scale(1.06, 0.96) rotate(2deg); opacity: 1; }
+      50% { transform: scale(0.95, 1.05) rotate(-2deg); opacity: 0.9; }
+      75% { transform: scale(1.04, 0.98) rotate(1deg); opacity: 1; }
+    }
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 1.4s infinite ease-in-out;
+    }
+    .flame-delay-1 { animation-delay: 0.3s; }
+    .flame-delay-2 { animation-delay: 0.6s; }
+
+    /* Rising Smoke Animation when candles are blown out */
+    @keyframes riseSmoke {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.8); }
+      50% { opacity: 0.45; transform: translateY(-18px) translateX(4px) scale(1.2); }
+      100% { opacity: 0; transform: translateY(-38px) translateX(-4px) scale(1.6); }
+    }
+    .smoke-puff {
+      animation: riseSmoke 1.8s forwards ease-out;
+    }
+
+    /* Floating Musical Notes */
+    @keyframes floatNote {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(6deg); }
+    }
+    .note-float {
+      display: inline-block;
+      animation: floatNote 2.2s infinite ease-in-out;
+    }
+
+    /* Wax Seal Pulse */
+    @keyframes sealGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), 0 10px 20px rgba(0, 49, 120, 0.25); }
+      50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0), 0 12px 24px rgba(0, 49, 120, 0.3); }
+    }
+    .wax-seal {
+      animation: sealGlow 2.4s infinite;
+    }
+
+    /* 3D Flip Card Styles */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Smooth Section Reveal */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-section {
+      animation: fadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+
+<body class="tunisian-pattern text-slate-800 font-sans min-h-screen flex flex-col justify-between selection:bg-cobalt selection:text-white overflow-x-hidden">
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Top Ceramic Tile Border -->
+  <div class="tile-border shadow-sm"></div>
+
+  <!-- Main Container -->
+  <main class="flex-grow flex items-center justify-center px-4 py-8 sm:py-12">
+    <div class="w-full max-w-2xl mx-auto">
+
+      <!-- ========================================================= -->
+      <!-- SCREEN 1: SEALED DIGITAL ENVELOPE                         -->
+      <!-- ========================================================= -->
+      <section id="screen-envelope" class="transition-all duration-700">
+        <div class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border-2 border-cobalt/15 overflow-hidden relative">
+          
+          <!-- Sidi Bou Said Arch Header -->
+          <div class="bg-gradient-to-b from-cobalt to-cobalt-light text-white pt-10 pb-14 px-6 text-center relative overflow-hidden">
+            <!-- Decorative Geometric Stars -->
+            <div class="absolute top-4 left-4 text-gold/40 text-xl select-none">✦</div>
+            <div class="absolute top-4 right-4 text-gold/40 text-xl select-none">✦</div>
+            <div class="absolute bottom-3 left-10 text-white/20 text-sm select-none">❖</div>
+            <div class="absolute bottom-3 right-10 text-white/20 text-sm select-none">❖</div>
+
+            <p class="uppercase tracking-[0.25em] text-xs font-semibold text-gold-light mb-2">Special Delivery • Across the Miles</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight">For Ines</h1>
+            <p class="font-arabic text-xl text-gold-light mt-1" dir="rtl">لإينيس</p>
+          </div>
+
+          <!-- Envelope Body & Wax Seal -->
+          <div class="px-6 sm:px-10 pb-10 pt-4 text-center relative">
+            <!-- Envelope Flap SVG Illusion -->
+            <div class="-mt-10 mb-6 flex justify-center">
+              <button 
+                id="open-envelope-btn"
+                aria-label="Open Your Gift"
+                class="wax-seal group relative w-24 h-24 rounded-full bg-gradient-to-br from-gold via-amber-400 to-gold-dark text-white flex flex-col items-center justify-center border-4 border-cream cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95 focus:outline-none">
+                <span class="font-serif text-2xl font-bold tracking-wider drop-shadow">I</span>
+                <span class="text-[10px] uppercase tracking-widest font-bold mt-0.5 text-amber-950">Tap</span>
+              </button>
+            </div>
+
+            <h2 class="font-serif text-xl sm:text-2xl text-cobalt-dark font-semibold mb-2">
+              A Birthday Surprise Awaits You
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto mb-7 leading-relaxed">
+              Even though we're in different parts of the world today, I made a little corner on the internet just to celebrate you.
+            </p>
+
+            <button 
+              id="open-envelope-cta"
+              class="inline-flex items-center gap-2.5 bg-cobalt hover:bg-cobalt-light text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-cobalt/25 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+              <span>Open Your Gift</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="tile-border opacity-80"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MAIN CARD EXPERIENCE (SCREENS 2, 3 & 4)                   -->
+      <!-- ========================================================= -->
+      <div id="card-content" class="hidden space-y-8">
+
+        <!-- ======================================================= -->
+        <!-- SCREEN 2: INTERACTIVE BIRTHDAY CAKE & MELODY            -->
+        <!-- ======================================================= -->
+        <section id="screen-cake" class="reveal-section bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl border border-cobalt/15 overflow-hidden">
+          <div class="tile-border"></div>
+
+          <div class="p-6 sm:p-10 text-center">
+            <!-- Tunisian Arabic Greeting -->
+            <p class="font-arabic text-3xl sm:text-4xl text-cobalt font-bold mb-1" dir="rtl">
+             يوم سعيد يا إينيس!
+            </p>
+            <p class="text-xs uppercase tracking-[0.2em] text-gold-dark font-semibold mb-3">
+              Kol am w enti b'khir, Ines!
+            </p>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-slate-900 mb-5">
+              Happy Birthday, <span class="text-cobalt">Ines!</span>
+            </h1>
+
+            <!-- Signature Musical Catchphrase Banner -->
+            <div class="inline-flex flex-col sm:flex-row items-center gap-3 bg-cobalt-soft border border-cobalt/20 rounded-2xl px-5 py-3 mb-8 shadow-sm">
+              <div class="text-base sm:text-lg font-serif italic font-semibold text-cobalt-dark tracking-wide">
+                “Ines Ines <span class="note-float">🎵</span><span class="note-float" style="animation-delay:0.2s">🎵</span><span class="note-float" style="animation-delay:0.4s">🎶</span> <span class="note-float" style="animation-delay:0.6s">🎵</span> <span class="note-float" style="animation-delay:0.8s">🎵</span><span class="note-float" style="animation-delay:1s">🎶</span>”
+              </div>
+              <button 
+                id="play-melody-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold bg-cobalt text-white hover:bg-cobalt-light px-3.5 py-1.5 rounded-full transition-colors cursor-pointer shadow-sm">
+                <svg id="sound-icon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" />
+                </svg>
+                <span id="melody-btn-text">Play Tune</span>
+              </button>
+            </div>
+
+            <!-- Interactive SVG Birthday Cake -->
+            <div class="relative max-w-xs mx-auto my-2 select-none">
+              <div id="cake-wrapper" class="cursor-pointer group transition-transform duration-300 hover:scale-[1.02]" title="Click to blow out the candles!">
+                <svg viewBox="0 0 300 240" class="w-full h-auto drop-shadow-md">
+                  <!-- Decorative Golden Aura behind cake -->
+                  <circle cx="150" cy="125" r="95" fill="#EBF2FC" opacity="0.7" />
+                  <circle cx="150" cy="125" r="78" fill="none" stroke="#D4AF37" stroke-width="1" stroke-dasharray="4 4" opacity="0.6" />
+
+                  <!-- Cake Plate -->
+                  <ellipse cx="150" cy="208" rx="118" ry="14" fill="#E2E8F0" />
+                  <ellipse cx="150" cy="204" rx="114" ry="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+
+                  <!-- Bottom Cake Tier (Cobalt Blue with Gold Tile Trim) -->
+                  <rect x="65" y="148" width="170" height="54" rx="12" fill="#0047AB" />
+                  <!-- Zellige Diamond Pattern on Bottom Tier -->
+                  <g fill="#1E64D8" opacity="0.85">
+                    <polygon points="90,162 98,174 90,186 82,174" />
+                    <polygon points="120,162 128,174 120,186 112,174" />
+                    <polygon points="150,162 158,174 150,186 142,174" />
+                    <polygon points="180,162 188,174 180,186 172,174" />
+                    <polygon points="210,162 218,174 210,186 202,174" />
+                  </g>
+                  <!-- Gold Dots -->
+                  <g fill="#D4AF37">
+                    <circle cx="105" cy="174" r="2.5" />
+                    <circle cx="135" cy="174" r="2.5" />
+                    <circle cx="165" cy="174" r="2.5" />
+                    <circle cx="195" cy="174" r="2.5" />
+                  </g>
+                  <!-- Bottom Frosting Drips -->
+                  <path d="M65,154 Q78,167 90,155 Q102,169 115,155 Q128,168 140,155 Q152,170 165,155 Q178,168 190,155 Q203,169 215,155 Q226,166 235,155 L235,148 L65,148 Z" fill="#FAF8F5" />
+
+                  <!-- Top Cake Tier (Cream & Terracotta/Gold Accents) -->
+                  <rect x="92" y="102" width="116" height="46" rx="10" fill="#FFFDF9" stroke="#E2E8F0" stroke-width="1" />
+                  <!-- Gold Ribbon Band -->
+                  <rect x="92" y="136" width="116" height="6" fill="#D4AF37" />
+                  <!-- Top Frosting Drips -->
+                  <path d="M92,108 Q103,121 114,109 Q126,123 138,109 Q150,122 162,109 Q174,123 186,109 Q197,120 208,109 L208,102 L92,102 Z" fill="#1E64D8" />
+
+                  <!-- Candle 1 (Left) -->
+                  <rect x="114" y="68" width="10" height="34" rx="3" fill="#E07A5F" />
+                  <line x1="114" y1="77" x2="124" y2="82" stroke="#FFF" stroke-width="2" />
+                  <line x1="114" y1="88" x2="124" y2="93" stroke="#FFF" stroke-width="2" />
+                  <line x1="119" y1="63" x2="119" y2="68" stroke="#334155" stroke-width="1.5" />
+
+                  <!-- Candle 2 (Center - Gold) -->
+                  <rect x="145" y="62" width="10" height="40" rx="3" fill="#D4AF37" />
+                  <line x1="145" y1="72" x2="155" y2="77" stroke="#FFF" stroke-width="2" />
+                  <line x1="145" y1="84" x2="155" y2="89" stroke="#FFF" stroke-width="2" />
+                  <line x1="150" y1="57" x2="150" y2="62" stroke="#334155" stroke-width="1.5" />
+
+                  <!-- Candle 3 (Right) -->
+                  <rect x="176" y="68" width="10" height="34" rx="3" fill="#E07A5F" />
+                  <line x1="176" y1="77" x2="186" y2="82" stroke="#FFF" stroke-width="2" />
+                  <line x1="176" y1="88" x2="186" y2="93" stroke="#FFF" stroke-width="2" />
+                  <line x1="181" y1="63" x2="181" y2="68" stroke="#334155" stroke-width="1.5" />
+
+                  <!-- Flames Group -->
+                  <g id="candle-flames">
+                    <!-- Flame 1 -->
+                    <g class="flame">
+                      <ellipse cx="119" cy="52" rx="7" ry="11" fill="#F59E0B" opacity="0.35" />
+                      <path d="M119,42 C124,49 124,57 119,60 C114,57 114,49 119,42 Z" fill="#FBBF24" />
+                      <path d="M119,47 C121.5,51 121.5,56 119,58 C116.5,56 116.5,51 119,47 Z" fill="#FEF3C7" />
+                    </g>
+                    <!-- Flame 2 -->
+                    <g class="flame flame-delay-1">
+                      <ellipse cx="150" cy="46" rx="8" ry="12" fill="#F59E0B" opacity="0.35" />
+                      <path d="M150,35 C156,43 156,51 150,55 C144,51 144,43 150,35 Z" fill="#FBBF24" />
+                      <path d="M150,41 C153,45 153,50 150,53 C147,50 147,45 150,41 Z" fill="#FEF3C7" />
+                    </g>
+                    <!-- Flame 3 -->
+                    <g class="flame flame-delay-2">
+                      <ellipse cx="181" cy="52" rx="7" ry="11" fill="#F59E0B" opacity="0.35" />
+                      <path d="M181,42 C186,49 186,57 181,60 C176,57 176,49 181,42 Z" fill="#FBBF24" />
+                      <path d="M181,47 C183.5,51 183.5,56 181,58 C178.5,56 178.5,51 181,47 Z" fill="#FEF3C7" />
+                    </g>
+                  </g>
+
+                  <!-- Smoke Group (Hidden until blown out) -->
+                  <g id="candle-smoke" class="hidden">
+                    <circle cx="119" cy="52" r="4" fill="#94A3B8" class="smoke-puff" />
+                    <circle cx="150" cy="46" r="5" fill="#94A3B8" class="smoke-puff" />
+                    <circle cx="181" cy="52" r="4" fill="#94A3B8" class="smoke-puff" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Interactive Prompt & Button -->
+            <div id="wish-prompt-box" class="mt-2">
+              <p class="text-slate-600 text-sm sm:text-base font-medium mb-4">
+                Close your eyes, make a birthday wish, and tap the candles (or the button below) to blow them out! ✨
+              </p>
+              <button 
+                id="blow-candles-btn"
+                type="button"
+                class="inline-flex items-center gap-2 bg-gradient-to-r from-cobalt to-cobalt-light hover:from-cobalt-dark hover:to-cobalt text-white font-semibold px-6 py-3 rounded-full shadow-lg shadow-cobalt/20 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
+                <span>💨 Blow Out Candles</span>
+              </button>
+            </div>
+
+            <!-- Post-Wish Celebration Message -->
+            <div id="wish-granted-box" class="hidden mt-3">
+              <div class="inline-block bg-amber-50 border border-gold/40 text-amber-900 px-5 py-2.5 rounded-2xl text-sm sm:text-base font-medium">
+                🌟 Wish sent into the universe! May all your dreams come true this year, Ines!
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SCREEN 3: PERSONAL MESSAGE & INTERACTIVE FLIP CARDS     -->
+        <!-- ======================================================= -->
+        <section id="screen-letter" class="hidden space-y-8">
+          
+          <!-- Birthday Letter Card -->
+          <div class="reveal-section bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl border border-cobalt/15 p-6 sm:p-10 relative">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-cobalt font-bold">A Note For You</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">Dear Ines,</h2>
+              </div>
+              <div class="w-11 h-11 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center font-arabic text-xl font-bold border border-cobalt/20">
+                ✦
+              </div>
+            </div>
+
+            <!-- CUSTOMIZABLE LETTER CONTENT: Feel free to edit these paragraphs! -->
+            <div class="space-y-4 text-slate-700 leading-relaxed text-base sm:text-[17px]">
+              <p>
+                Happy Birthday! Even though miles and borders separate us right now, distance could never stop me from celebrating one of the brightest, kindest, and most wonderful people I know.
+              </p>
+              <p>
+                Thank you for every laugh, every late conversation, and all the good energy you bring into the world. From Tunisia to wherever life takes you next, I hope this new chapter brings you endless joy, peace, and exciting adventures.
+              </p>
+              <p>
+                Keep shining just the way you do — and never forget our song: <span class="font-serif italic text-cobalt font-semibold">“Ines Ines 🎵🎵🎶”</span>!
+              </p>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="text-sm text-slate-500">Warmest wishes from afar,</p>
+                <p class="font-serif text-lg font-bold text-cobalt-dark mt-0.5">Your Friend Dan 💙</p>
+              </div>
+              <p class="font-arabic text-2xl text-gold-dark" dir="rtl">عيد ميلاد سعيد</p>
+            </div>
+          </div>
+
+          <!-- 3 Interactive Flip Cards -->
+          <div class="reveal-section">
+            <div class="text-center mb-5">
+              <h3 class="font-serif text-2xl font-bold text-slate-900">Three Little Notes for You</h3>
+              <p class="text-slate-500 text-sm mt-1">Tap each tile card to flip it over</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              
+              <!-- Flip Card 1 -->
+              <div class="flip-card perspective-1000 h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner shadow-md rounded-2xl">
+                  <!-- Front -->
+                  <div class="flip-card-front bg-gradient-to-br from-cobalt to-cobalt-dark text-white p-5 flex flex-col items-center justify-center text-center border-2 border-gold/40">
+                    <span class="text-3xl mb-2">🌊</span>
+                    <span class="text-xs uppercase tracking-widest text-gold-light font-semibold">Tile 01</span>
+                    <h4 class="font-serif text-xl font-bold mt-1">Memory #1</h4>
+                    <span class="mt-4 text-xs bg-white/15 px-3 py-1 rounded-full">Tap to reveal</span>
+                  </div>
+                  <!-- Back -->
+                  <div class="flip-card-back bg-white p-5 flex flex-col items-center justify-center text-center border-2 border-cobalt">
+                    <span class="text-xs uppercase tracking-wider text-cobalt font-bold mb-2">Across the Distance</span>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                      No matter how busy life gets or how far apart we are, catching up with you always feels effortless and fun.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Flip Card 2 -->
+              <div class="flip-card perspective-1000 h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner shadow-md rounded-2xl">
+                  <!-- Front -->
+                  <div class="flip-card-front bg-gradient-to-br from-cobalt-light to-cobalt text-white p-5 flex flex-col items-center justify-center text-center border-2 border-gold/40">
+                    <span class="text-3xl mb-2">✨</span>
+                    <span class="text-xs uppercase tracking-widest text-gold-light font-semibold">Tile 02</span>
+                    <h4 class="font-serif text-xl font-bold mt-1">Why You're Awesome</h4>
+                    <span class="mt-4 text-xs bg-white/15 px-3 py-1 rounded-full">Tap to reveal</span>
+                  </div>
+                  <!-- Back -->
+                  <div class="flip-card-back bg-white p-5 flex flex-col items-center justify-center text-center border-2 border-cobalt">
+                    <span class="text-xs uppercase tracking-wider text-terracotta font-bold mb-2">Pure Good Vibes</span>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                      Your humor, warmth, and authenticity make everyone around you feel appreciated. You truly deserve the best!
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Flip Card 3 -->
+              <div class="flip-card perspective-1000 h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner shadow-md rounded-2xl">
+                  <!-- Front -->
+                  <div class="flip-card-front bg-gradient-to-br from-cobalt to-cobalt-dark text-white p-5 flex flex-col items-center justify-center text-center border-2 border-gold/40">
+                    <span class="text-3xl mb-2">✈️</span>
+                    <span class="text-xs uppercase tracking-widest text-gold-light font-semibold">Tile 03</span>
+                    <h4 class="font-serif text-xl font-bold mt-1">Our Next Adventure</h4>
+                    <span class="mt-4 text-xs bg-white/15 px-3 py-1 rounded-full">Tap to reveal</span>
+                  </div>
+                  <!-- Back -->
+                  <div class="flip-card-back bg-white p-5 flex flex-col items-center justify-center text-center border-2 border-cobalt">
+                    <span class="text-xs uppercase tracking-wider text-gold-dark font-bold mb-2">Pending Reunion</span>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                      One day soon we're celebrating in person — mint tea in Sidi Bou Said or exploring a brand-new city together!
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ===================================================== -->
+          <!-- SCREEN 4: SECRET BIRTHDAY GIFT VOUCHER                -->
+          <!-- ===================================================== -->
+          <div class="reveal-section bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl border border-cobalt/15 p-6 sm:p-10 text-center">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-2">One Last Thing...</h3>
+            <p class="text-slate-600 text-sm sm:text-base mb-6">
+              Because every birthday needs an official gift, no matter the distance.
+            </p>
+
+            <button 
+              id="unlock-voucher-btn"
+              type="button"
+              class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-amber-500 text-white font-bold px-7 py-3.5 rounded-full shadow-lg shadow-amber-500/25 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
+              <span>🎁 Unlock Your Birthday Voucher</span>
+            </button>
+
+            <!-- Hidden Golden Coupon -->
+            <div id="voucher-card" class="hidden mt-6 max-w-lg mx-auto">
+              <div class="relative bg-gradient-to-br from-cream via-white to-amber-50/70 border-2 border-dashed border-gold rounded-2xl p-6 sm:p-8 shadow-inner text-center">
+                <!-- Ticket Cutout Circles -->
+                <div class="hidden sm:block w-6 h-6 rounded-full bg-cream border-r-2 border-gold absolute -left-3.5 top-1/2 -translate-y-1/2"></div>
+                <div class="hidden sm:block w-6 h-6 rounded-full bg-cream border-l-2 border-gold absolute -right-3.5 top-1/2 -translate-y-1/2"></div>
+
+                <span class="inline-block bg-cobalt text-white text-[11px] uppercase tracking-[0.2em] font-bold px-3 py-1 rounded-full mb-3">
+                  Official Birthday Pass
+                </span>
+                <h4 class="font-serif text-2xl font-bold text-cobalt-dark mb-2">
+                  VIP Celebration Voucher
+                </h4>
+                <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed mb-4">
+                  Good for: <span class="text-cobalt font-semibold">One long-distance movie night, online game session, or a coffee/tea date</span> the next time we meet in person!
+                </p>
+                <div class="flex items-center justify-center gap-4 text-xs text-slate-500 border-t border-gold/30 pt-3">
+                  <span>Issued to: <strong>Ines</strong></span>
+                  <span>•</span>
+                  <span>Expiration: <strong>Never</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Replay Confetti Button -->
+            <div class="mt-8 pt-6 border-t border-slate-100">
+              <button 
+                id="replay-confetti-btn"
+                type="button"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-cobalt hover:text-cobalt-light bg-cobalt-soft hover:bg-blue-100 px-5 py-2.5 rounded-full transition-colors cursor-pointer">
+                <span>🎉 Replay Confetti</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Ceramic Tile Border -->
+  <div class="tile-border shadow-sm"></div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: AUDIO SYNTH, CONFETTI & INTERACTIONS          -->
+  <!-- ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Elements
+      const screenEnvelope = document.getElementById('screen-envelope');
+      const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+      const openEnvelopeCta = document.getElementById('open-envelope-cta');
+      const cardContent = document.getElementById('card-content');
+
+      const cakeWrapper = document.getElementById('cake-wrapper');
+      const blowCandlesBtn = document.getElementById('blow-candles-btn');
+      const candleFlames = document.getElementById('candle-flames');
+      const candleSmoke = document.getElementById('candle-smoke');
+      const wishPromptBox = document.getElementById('wish-prompt-box');
+      const wishGrantedBox = document.getElementById('wish-granted-box');
+      const screenLetter = document.getElementById('screen-letter');
+
+      const playMelodyBtn = document.getElementById('play-melody-btn');
+      const melodyBtnText = document.getElementById('melody-btn-text');
+
+      const unlockVoucherBtn = document.getElementById('unlock-voucher-btn');
+      const voucherCard = document.getElementById('voucher-card');
+      const replayConfettiBtn = document.getElementById('replay-confetti-btn');
+
+      let candlesBlown = false;
+      let isPlayingMelody = false;
+      let audioCtx = null;
+
+      // ---------------------------------------------------------
+      // 1. WEB AUDIO API: Soft Chime & "Ines Ines" Birthday Tune
+      // ---------------------------------------------------------
+      function playBirthdayChime() {
+        if (isPlayingMelody) return;
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          isPlayingMelody = true;
+          melodyBtnText.textContent = 'Playing...';
+
+          // Cheerful rhythmic melody inspired by "Ines Ines 🎵🎵🎶 🎵 🎵🎶" + Happy Birthday motif
+          const notes = [
+            { freq: 523.25, time: 0.0, dur: 0.22 },   // C5 ("I-")
+            { freq: 659.25, time: 0.25, dur: 0.28 },  // E5 ("-nes")
+            { freq: 587.33, time: 0.60, dur: 0.22 },  // D5 ("I-")
+            { freq: 783.99, time: 0.85, dur: 0.35 },  // G5 ("-nes")
+            { freq: 659.25, time: 1.30, dur: 0.18 },  // E5 (🎵)
+            { freq: 698.46, time: 1.52, dur: 0.18 },  // F5 (🎵)
+            { freq: 783.99, time: 1.74, dur: 0.36 },  // G5 (🎶)
+            { freq: 880.00, time: 2.20, dur: 0.18 },  // A5 (🎵)
+            { freq: 783.99, time: 2.42, dur: 0.18 },  // G5 (🎵)
+            { freq: 1046.50, time: 2.64, dur: 0.55 }  // C6 (🎶)
+          ];
+
+          const now = audioCtx.currentTime;
+
+          notes.forEach(note => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(note.freq, now + note.time);
+
+            // Soft music-box envelope
+            gain.gain.setValueAtTime(0.001, now + note.time);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + note.time + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + note.time + note.dur + 0.25);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now + note.time);
+            osc.stop(now + note.time + note.dur + 0.3);
+          });
+
+          setTimeout(() => {
+            isPlayingMelody = false;
+            melodyBtnText.textContent = 'Play Tune';
+          }, 3400);
+        } catch (e) {
+          console.warn('Web Audio not supported or blocked:', e);
+          isPlayingMelody = false;
+          melodyBtnText.textContent = 'Play Tune';
+        }
+      }
+
+      playMelodyBtn.addEventListener('click', playBirthdayChime);
+
+      // ---------------------------------------------------------
+      // 2. CONFETTI ENGINE (Cobalt Blue, Gold, White, Terracotta)
+      // ---------------------------------------------------------
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let confettiPieces = [];
+      let animationFrameId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const confettiColors = ['#0047AB', '#1E64D8', '#D4AF37', '#FBBF24', '#FFFFFF', '#E07A5F'];
+
+      function launchConfetti(count = 130) {
+        for (let i = 0; i < count; i++) {
+          confettiPieces.push({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * (canvas.height * 0.4),
+            w: 7 + Math.random() * 7,
+            h: 4 + Math.random() * 6,
+            color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+            vx: (Math.random() - 0.5) * 4,
+            vy: 2.2 + Math.random() * 3.5,
+            rotation: Math.random() * 360,
+            rotationSpeed: (Math.random() - 0.5) * 8,
+            opacity: 1
+          });
+        }
+        if (!animationFrameId) {
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        confettiPieces.forEach((p, idx) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotationSpeed;
+          p.vx *= 0.99;
+
+          if (p.y > canvas.height - 80) {
+            p.opacity -= 0.025;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.globalAlpha = Math.max(0, p.opacity);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        confettiPieces = confettiPieces.filter(p => p.opacity > 0 && p.y < canvas.height + 30);
+
+        if (confettiPieces.length > 0) {
+          animationFrameId = requestAnimationFrame(animateConfetti);
+        } else {
+          animationFrameId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 3. SCREEN FLOW INTERACTIONS
+      // ---------------------------------------------------------
+      function openEnvelope() {
+        screenEnvelope.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+        setTimeout(() => {
+          screenEnvelope.classList.add('hidden');
+          cardContent.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 420);
+      }
+
+      openEnvelopeBtn.addEventListener('click', openEnvelope);
+      openEnvelopeCta.addEventListener('click', openEnvelope);
+
+      function blowOutCandles() {
+        if (candlesBlown) return;
+        candlesBlown = true;
+
+        // Extinguish flames & show rising smoke
+        candleFlames.classList.add('hidden');
+        candleSmoke.classList.remove('hidden');
+
+        // Swap prompt for wish-granted banner
+        wishPromptBox.classList.add('hidden');
+        wishGrantedBox.classList.remove('hidden');
+
+        // Trigger confetti & gentle birthday chime
+        launchConfetti(160);
+        playBirthdayChime();
+
+        // Reveal Screen 3 & 4 smoothly after a brief celebratory pause
+        setTimeout(() => {
+          screenLetter.classList.remove('hidden');
+          screenLetter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 1100);
+      }
+
+      cakeWrapper.addEventListener('click', blowOutCandles);
+      blowCandlesBtn.addEventListener('click', blowOutCandles);
+
+      // Unlock Birthday Voucher
+      unlockVoucherBtn.addEventListener('click', () => {
+        unlockVoucherBtn.classList.add('hidden');
+        voucherCard.classList.remove('hidden');
+        voucherCard.classList.add('reveal-section');
+        launchConfetti(95);
+      });
+
+      // Replay Confetti
+      replayConfettiBtn.addEventListener('click', () => {
+        launchConfetti(140);
+      });
+    });
+  </script>
+</body>
+</html>
